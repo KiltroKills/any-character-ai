@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="22" fill="#000000"/>
+  <rect x="1.5" y="1.5" width="97" height="97" rx="20.5" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3"/>
+  <g transform="translate(17 17.5) scale(0.66)">
+  <path fill="#f33289" d="M50 91C46 87.5 38 81 28 71.5C14 58 5 45.5 5 32C5 18.5 15 8.5 28 8.5C37 8.5 45 13 50 20.5C55 13 63 8.5 72 8.5C85 8.5 95 18.5 95 32C95 45.5 86 58 72 71.5C62 81 54 87.5 50 91Z"/>
+  <path fill="#ff8fc6" d="M28 8.5C37 8.5 45 13 50 20.5L36 29Z"/>
+  <path fill="#ff74b6" d="M72 8.5C63 8.5 55 13 50 20.5L64 29Z"/>
+  <path fill="#ff62ab" d="M28 8.5C15 8.5 5 18.5 5 32L26 45L36 29Z"/>
+  <path fill="#f95aa4" d="M72 8.5C85 8.5 95 18.5 95 32L74 45L64 29Z"/>
+  <path fill="#ff4a9d" d="M50 20.5L36 29H64Z"/>
+  <path fill="#e3237b" d="M5 32C5 45.5 14 58 28 71.5L41 65L26 45Z"/>
+  <path fill="#cf1a6c" d="M95 32C95 45.5 86 58 72 71.5L59 65L74 45Z"/>
+  <path fill="#ee2f86" d="M28 71.5C38 81 46 87.5 50 91L41 65Z"/>
+  <path fill="#d81f73" d="M72 71.5C62 81 54 87.5 50 91L59 65Z"/>
+  <path fill="#c4155f" d="M50 91L41 65H59Z"/>
+  <path fill="#f33289" d="M36 29H64L74 45L59 65H41L26 45Z"/>
+  </g>
+</svg>
