@@ -222,6 +222,59 @@ function yourPhotos(at) {
   ));
 }
 
+/* ---------- 10b. Blurred photo when out of gems ---------- */
+
+const LOCKED_PRESETS = [
+  { id: 'yuki', name: 'Yuki', age: 24, line: '*She sends it with the light still low.* "Almost as sweet as the petals."' },
+  { id: 'elena', name: 'Elena', age: 27, line: '*Snow at the window, cabin fire behind her.* "Your turn."' },
+  { id: 'luca', name: 'Luca', age: 33, line: '*The lounge lamp stays warm on him.* "Take your time."' },
+];
+
+const LOCKED_GENERATED = { id: 'reed', name: 'Reed', age: 46, line: '*Rain still on the window.* "Case closed for tonight."' };
+
+function lockedPhotos(at) {
+  let whose = 'preset';
+  const unlocked = new Set();
+  const gem = (size) => h('img', { class: 'gem', src: 'film/gem-heart-4x.png', alt: '', width: size, height: size });
+  const stage = h('div', { class: 'stage', 'aria-live': 'polite' });
+
+  const media = (person, isPreset) => {
+    const isOpen = unlocked.has(person.id);
+    const toggle = () => { if (isOpen) unlocked.delete(person.id); else unlocked.add(person.id); draw(); };
+    const veil = h('div', { class: 'locked-veil' },
+      gem(30),
+      h('b', {}, isOpen ? 'Photo unlocked' : 'You need 20 more gems!'),
+      h('button', { type: 'button', class: 'locked-get', onclick: toggle }, isOpen ? 'Lock again' : 'Get gems'));
+    return h('div', { class: 'locked-media' + (isPreset ? '' : ' own') + (isOpen ? ' open' : '') },
+      h('img', { class: 'locked-blur', src: isPreset ? 'assets/people/' + person.id + '-nude-blur.webp' : 'assets/people/' + person.id + '.webp', alt: '', width: 432, height: 576, loading: 'lazy' }),
+      veil);
+  };
+
+  const card = (person, isPreset) => h('figure', { class: 'locked-card' },
+    h('div', { class: 'locked-head' }, face(person.id, 36),
+      h('span', { class: 'locked-who' }, h('b', {}, person.name), h('span', {}, (isPreset ? 'Preset from Roll, ' : 'Generated, ') + person.age))),
+    media(person, isPreset),
+    h('p', { class: 'locked-say' }, words(person.line)));
+
+  function draw() {
+    stage.replaceChildren(whose === 'preset'
+      ? h('div', { class: 'locked-grid' }, LOCKED_PRESETS.map((person) => card(person, true)))
+      : h('div', { class: 'locked-grid one' }, card(LOCKED_GENERATED, false)));
+  }
+
+  at.append(
+    h('div', { class: 'bar rows' },
+      h('span', { class: 'label' }, 'Wallet'), h('span', { class: 'wallet' }, gem(20), '0 gems, a photo costs 20'),
+      h('span', { class: 'label' }, 'Characters'), pick('Characters', [
+        { id: 'preset', label: 'Preset from Roll, 3' },
+        { id: 'yours', label: 'Yours, generated' },
+      ], (id) => { whose = id; unlocked.clear(); draw(); })),
+    stage,
+    h('p', { class: 'note-examples' }, h('b', {}, 'PAYWALL'), 'Preset characters from Roll have a saved nude silhouette behind the lock. Characters you generated blur their own photo behind it.'));
+  draw();
+}
+
+
 /* ---------- 11. New character from a photo ---------- */
 
 const FORM = [
@@ -379,6 +432,6 @@ function edit(at) {
 
 export const DEMOS = {
   chat: chatReplies, introductions, characters, another, style, memories, 'playing-as': playingAs, 'time-and-place': timeAndPlace, 'their-photos': theirPhotos,
-  'your-photos': yourPhotos, 'from-photo': fromPhoto, account, gems, videos, language, 'page-styles': pageStyles,
+  'locked-photos': lockedPhotos, 'your-photos': yourPhotos, 'from-photo': fromPhoto, account, gems, videos, language, 'page-styles': pageStyles,
   reports, edit,
 };
