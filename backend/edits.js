@@ -53,7 +53,7 @@ export const CLIPS = {
   shop: (at) => at.append(
     device('Desktop, hover', 'shop-desktop', 'the cursor goes over the packs and plans, and a click on the 100 dollar pack opens the checkout', 1728, 1080),
     h('div', { class: 'two' },
-      device('iPad, tap', 'shop-ipad', 'a swipe down to the plans, and a tap on Max opens the checkout', 820, 1180),
+      device('iPad, tap', 'shop-ipad', 'a tap on Max opens the checkout', 820, 1180),
       device('Phone, tap', 'shop-phone', 'a tap on the 100 dollar pack opens the checkout', 780, 1688))),
   checkout: (at) => at.append(h('div', { class: 'narrow' }, clip('checkout', 'an email is typed, the test card is filled in, and Buy is pressed', 1216, 1648))),
   roll: (at) => at.append(clip('roll', 'a click on Roll deals Noelle, and the card starts to count down from 24 hours', 1552, 432)),
