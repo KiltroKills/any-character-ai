@@ -224,42 +224,123 @@ function yourPhotos(at) {
 
 /* ---------- 10b. Blurred photo when out of gems ---------- */
 
+/** The 30 saved blurred nude silhouettes: ten hair colours across six body types, picked by nearest match. */
+const NUDE_VARIANTS = [
+  { n: 1, hair: 'black', build: 'slender', background: 'Snow window', source: 'elena' },
+  { n: 2, hair: 'dark brown', build: 'curvy', background: 'Cabin firelight', source: 'kit' },
+  { n: 3, hair: 'chestnut', build: 'hourglass', background: 'Christmas room', source: 'ivy' },
+  { n: 4, hair: 'auburn', build: 'athletic', background: 'Dream haze', source: 'vesper' },
+  { n: 5, hair: 'ginger', build: 'plush', background: 'Helipad dusk', source: 'suki' },
+  { n: 6, hair: 'blonde', build: 'broad', background: 'Office night', source: 'jax' },
+  { n: 7, hair: 'platinum', build: 'slender', background: 'Cathedral candles', source: 'mei' },
+  { n: 8, hair: 'pink', build: 'curvy', background: 'Goth room', source: 'kai' },
+  { n: 9, hair: 'lilac', build: 'hourglass', background: 'Pastel room', source: 'sasha' },
+  { n: 10, hair: 'teal', build: 'athletic', background: 'Ice rink', source: 'yuki' },
+  { n: 11, hair: 'black', build: 'broad', background: 'Velvet lounge', source: 'sora' },
+  { n: 12, hair: 'dark brown', build: 'slender', background: 'Boardroom', source: 'reed' },
+  { n: 13, hair: 'chestnut', build: 'curvy', background: 'Sakura room', source: 'luca' },
+  { n: 14, hair: 'auburn', build: 'hourglass', background: 'Reef glow', source: 'victor' },
+  { n: 15, hair: 'ginger', build: 'athletic', background: 'Bamboo garden', source: 'hana' },
+  { n: 16, hair: 'blonde', build: 'plush', background: 'Festival lights', source: 'nora' },
+  { n: 17, hair: 'platinum', build: 'broad', background: 'Rooftop', source: 'noelle' },
+  { n: 18, hair: 'pink', build: 'slender', background: 'Snow window', source: 'f_lenore' },
+  { n: 19, hair: 'lilac', build: 'curvy', background: 'Cabin firelight', source: 'f_morgana' },
+  { n: 20, hair: 'teal', build: 'hourglass', background: 'Christmas room', source: 'mina' },
+  { n: 21, hair: 'black', build: 'plush', background: 'Dream haze', source: 'r1_man' },
+  { n: 22, hair: 'dark brown', build: 'broad', background: 'Helipad dusk', source: 'r1_woman' },
+  { n: 23, hair: 'chestnut', build: 'slender', background: 'Office night', source: 'r3_platinum' },
+  { n: 24, hair: 'auburn', build: 'curvy', background: 'Cathedral candles', source: 'r3_red' },
+  { n: 25, hair: 'ginger', build: 'hourglass', background: 'Goth room', source: 'r3_purple' },
+  { n: 26, hair: 'blonde', build: 'athletic', background: 'Pastel room', source: 'r4_icy' },
+  { n: 27, hair: 'platinum', build: 'plush', background: 'Ice rink', source: 'r4_sweet' },
+  { n: 28, hair: 'pink', build: 'broad', background: 'Velvet lounge', source: 'r5_punk' },
+  { n: 29, hair: 'lilac', build: 'slender', background: 'Boardroom', source: 'r5_velvet' },
+  { n: 30, hair: 'teal', build: 'curvy', background: 'Sakura room', source: 'p_man1' },
+];
+const variantSrc = (v) => 'assets/people/nude-blur-' + String(v.n).padStart(2, '0') + '.webp';
+
 const LOCKED_PRESETS = [
-  { id: 'yuki', name: 'Yuki', age: 24, line: '*She sends it with the light still low.* "Almost as sweet as the petals."' },
-  { id: 'elena', name: 'Elena', age: 27, line: '*Snow at the window, cabin fire behind her.* "Your turn."' },
-  { id: 'luca', name: 'Luca', age: 33, line: '*The lounge lamp stays warm on him.* "Take your time."' },
+  { id: 'yuki', name: 'Yuki', age: 24, hair: ['pink'], build: 'slender', line: '*She sends it with the light still low.* "Almost as sweet as the petals."' },
+  { id: 'elena', name: 'Elena', age: 27, hair: ['blonde', 'ginger'], build: 'athletic', line: '*Snow at the window, cabin fire behind her.* "Your turn."' },
+  { id: 'luca', name: 'Luca', age: 33, hair: ['black', 'dark brown'], build: 'broad', line: '*The lounge lamp stays warm on him.* "Take your time."' },
 ];
 
 const LOCKED_GENERATED = { id: 'reed', name: 'Reed', age: 46, line: '*Rain still on the window.* "Case closed for tonight."' };
 
+const HAIR_RING = ['black', 'dark brown', 'chestnut', 'auburn', 'ginger', 'blonde', 'platinum', 'lilac', 'pink', 'teal'];
+const BUILD_RING = ['slender', 'curvy', 'hourglass', 'athletic', 'plush', 'broad'];
+const ringDist = (ring, a, b) => {
+  const d = Math.abs(ring.indexOf(a) - ring.indexOf(b));
+  return Math.min(d, ring.length - d);
+};
+
+/** The saved nude silhouette closest to who the character is: by hair colour first, then body type. */
+function nearestVariant(person) {
+  let best = NUDE_VARIANTS[0];
+  let bestScore = Infinity;
+  for (const variant of NUDE_VARIANTS) {
+    const hair = Math.min(...person.hair.map((colour) => ringDist(HAIR_RING, colour, variant.hair) * 0.9));
+    const build = ringDist(BUILD_RING, person.build, variant.build) * 0.45;
+    const score = hair + build;
+    if (score < bestScore) { best = variant; bestScore = score; }
+  }
+  return best;
+}
+
 function lockedPhotos(at) {
   let whose = 'preset';
+  let asked = 'nude';
   const unlocked = new Set();
   const gem = (size) => h('img', { class: 'gem', src: 'film/gem-heart-4x.png', alt: '', width: size, height: size });
   const stage = h('div', { class: 'stage', 'aria-live': 'polite' });
+  const pool = h('div', { class: 'variant-pool' });
+
+  const picked = (person, isPreset) => (isPreset && asked === 'nude' ? nearestVariant(person) : undefined);
 
   const media = (person, isPreset) => {
     const isOpen = unlocked.has(person.id);
+    const variant = picked(person, isPreset);
     const toggle = () => { if (isOpen) unlocked.delete(person.id); else unlocked.add(person.id); draw(); };
     const veil = h('div', { class: 'locked-veil' },
       gem(30),
       h('b', {}, isOpen ? 'Photo unlocked' : 'You need 20 more gems!'),
       h('button', { type: 'button', class: 'locked-get', onclick: toggle }, isOpen ? 'Lock again' : 'Get gems'));
-    return h('div', { class: 'locked-media' + (isPreset ? '' : ' own') + (isOpen ? ' open' : '') },
-      h('img', { class: 'locked-blur', src: isPreset ? 'assets/people/' + person.id + '-nude-blur.webp' : 'assets/people/' + person.id + '.webp', alt: '', width: 432, height: 576, loading: 'lazy' }),
+    return h('div', { class: 'locked-media' + (variant ? '' : ' own') + (isOpen ? ' open' : '') },
+      h('img', { class: 'locked-blur', src: variant ? variantSrc(variant) : 'assets/people/' + person.id + '.webp', alt: '', width: 432, height: 576, loading: 'lazy' }),
       veil);
+  };
+
+  const matchNote = (person, isPreset) => {
+    const variant = picked(person, isPreset);
+    if (variant) return 'Nearest of 30: #' + variant.n + ' ' + variant.source + ', ' + variant.hair + ', ' + variant.build + ', ' + variant.background;
+    if (!isPreset) return 'Generated: own photo blurred';
+    return 'Not asked for a nude: own photo blurred';
   };
 
   const card = (person, isPreset) => h('figure', { class: 'locked-card' },
     h('div', { class: 'locked-head' }, face(person.id, 36),
       h('span', { class: 'locked-who' }, h('b', {}, person.name), h('span', {}, (isPreset ? 'Preset from Roll, ' : 'Generated, ') + person.age))),
     media(person, isPreset),
+    h('p', { class: 'locked-match' }, matchNote(person, isPreset)),
     h('p', { class: 'locked-say' }, words(person.line)));
 
   function draw() {
-    stage.replaceChildren(whose === 'preset'
-      ? h('div', { class: 'locked-grid' }, LOCKED_PRESETS.map((person) => card(person, true)))
-      : h('div', { class: 'locked-grid one' }, card(LOCKED_GENERATED, false)));
+    const showing = whose === 'preset' ? LOCKED_PRESETS.map((person) => ({ person, isPreset: true })) : [{ person: LOCKED_GENERATED, isPreset: false }];
+    const matched = new Map();
+    for (const { person, isPreset } of showing) {
+      const variant = picked(person, isPreset);
+      if (variant) matched.set(variant.n, person.name);
+    }
+    stage.replaceChildren(h('div', { class: 'locked-grid' + (whose === 'preset' ? '' : ' one') },
+      showing.map(({ person, isPreset }) => card(person, isPreset))));
+    pool.replaceChildren(
+      h('p', { class: 'variant-title' }, 'All 30 blurred nude variants, matched by nearest hair colour and body type'),
+      h('div', { class: 'variant-grid' }, NUDE_VARIANTS.map((variant) => h('figure', {
+        class: 'variant' + (matched.has(variant.n) ? ' picked' : ''),
+        title: '#' + variant.n + ' ' + variant.source + ': ' + variant.hair + ', ' + variant.build + ', ' + variant.background + (matched.has(variant.n) ? ' (nearest for ' + matched.get(variant.n) + ')' : ''),
+      },
+        h('img', { src: variantSrc(variant), alt: '', width: 432, height: 576, loading: 'lazy' }),
+        h('figcaption', {}, h('b', {}, variant.n), matched.has(variant.n) ? h('span', {}, matched.get(variant.n)) : variant.hair + ', ' + variant.build)))));
   }
 
   at.append(
@@ -268,12 +349,16 @@ function lockedPhotos(at) {
       h('span', { class: 'label' }, 'Characters'), pick('Characters', [
         { id: 'preset', label: 'Preset from Roll, 3' },
         { id: 'yours', label: 'Yours, generated' },
-      ], (id) => { whose = id; unlocked.clear(); draw(); })),
+      ], (id) => { whose = id; unlocked.clear(); draw(); }),
+      h('span', { class: 'label' }, 'Asked for'), pick('Asked for', [
+        { id: 'nude', label: 'A nude photo' },
+        { id: 'photo', label: 'A regular photo' },
+      ], (id) => { asked = id; unlocked.clear(); draw(); })),
     stage,
-    h('p', { class: 'note-examples' }, h('b', {}, 'PAYWALL'), 'Preset characters from Roll have a saved nude silhouette behind the lock. Characters you generated blur their own photo behind it.'));
+    pool,
+    h('p', { class: 'note-examples' }, h('b', {}, 'PAYWALL'), 'Only when they asked for a nude, a preset from Roll shows the closest of 30 blurred nude silhouettes. Otherwise, and for characters you generated, their own photo is blurred behind the lock.'));
   draw();
 }
-
 
 /* ---------- 11. New character from a photo ---------- */
 
