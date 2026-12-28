@@ -16,6 +16,7 @@
       <symbol id="i-on" viewBox="0 0 24 24"><path d="m15 10l5 5l-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
       <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke-width="4" d="M8 6v12l10-6Z"/></symbol>
       <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
       <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
     </svg>
@@ -23,11 +24,19 @@
     <a class="skip" href="#main">Skip to the list</a>
     <div class="shell">
       <aside class="side">
-        <h1>What still needs a backend</h1>
-        <p class="legend"><span class="missing">MISSING</span> is not in the live app, <a href="https://anycharacter.ai/" target="_blank" rel="noopener">anycharacter.ai</a></p>
-        <nav aria-label="The list, closest to the core loop first"><ol id="index"></ol></nav>
+        <div class="tabs" id="tabs" role="group" aria-label="Show"></div>
+        <div class="index" id="backend-index">
+          <h1>What still needs a backend</h1>
+          <p class="legend"><span class="missing">MISSING</span> is not in the live app, <a href="https://anycharacter.ai/" target="_blank" rel="noopener">anycharacter.ai</a></p>
+          <nav aria-label="What needs a backend, closest to the core loop first"><ol></ol></nav>
+        </div>
+        <div class="index" id="new-edits-index" hidden>
+          <h1>New Edits</h1>
+          <p class="legend">Recorded in the app. Click a clip to pause it.</p>
+          <nav aria-label="New edits"><ol></ol></nav>
+        </div>
       </aside>
-      <main id="main" tabindex="-1"><div id="list"></div></main>
+      <main id="main" tabindex="-1"><div id="backend"></div><div id="new-edits" hidden></div></main>
     </div>
     <script type="module" src="app.js"></script>
   </body>

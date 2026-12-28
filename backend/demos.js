@@ -48,7 +48,7 @@ async function introductions(at) {
 /* ---------- 3. Characters ---------- */
 
 function characters(at) {
-  let theme = 'neon';
+  let theme = THEMES[0].id;
   const here = new Set();
   const page = h('div', { class: 'page-of' });
   const draw = () => {

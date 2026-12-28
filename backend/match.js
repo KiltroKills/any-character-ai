@@ -14,10 +14,10 @@ export const PEOPLE = [
   who('vesper', 'Vesper', 'Night-shift witch who reads you like tarot', 'mysterious dark fantasy photo gothic', ['goth']),
   who('luca', 'Luca', 'Owns the club. Never seen dancing', 'mysterious dramatic drama photo club', ['goth']),
   who('suki', 'Suki', 'Paints first, asks permission never', 'chaotic playful comedy photo city', ['ink']),
-  who('jax', 'Jax', 'DJ who has never once been early', 'chaotic playful comedy photo club', ['ink', 'neon']),
+  who('jax', 'Jax', 'DJ who has never once been early', 'chaotic playful comedy photo club', ['ink']),
   who('mei', 'Mei', 'Tags rooftops, never signs them', 'bold playful adventure photo city', ['ink']),
-  who('elena', 'Elena', 'Drives the pass when it is closed', 'bold intense adventure photo wilderness', ['snow', 'neon']),
-  who('kai', 'Kai', 'Builds engines, breaks curfew', 'bold playful adventure photo garage', ['neon', 'snow']),
+  who('elena', 'Elena', 'Drives the pass when it is closed', 'bold intense adventure photo wilderness', ['snow']),
+  who('kai', 'Kai', 'Builds engines, breaks curfew', 'bold playful adventure photo garage', ['snow']),
   who('sasha', 'Sasha', 'Photographs storms from the inside', 'mysterious suspenseful mystery photo wilderness', ['snow']),
   who('yuki', 'Yuki', 'Skates home under falling petals', 'sweet flirty romance anime city', ['sakura']),
   who('sora', 'Sora', 'Knows a song for every street', 'sweet cozy romance anime city', ['sakura']),
@@ -28,7 +28,6 @@ export const PEOPLE = [
 export const personWith = (id) => PEOPLE.find((one) => one.id === id);
 
 export const THEMES = [
-  { id: 'neon', label: 'Neon', scene: 'neon' },
   { id: 'sakura', label: 'Sakura', scene: 'sakura' },
   { id: 'christmas', label: 'Christmas', scene: 'xmas' },
   { id: 'goth', label: 'Goth', scene: 'goth' },

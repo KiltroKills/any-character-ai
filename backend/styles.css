@@ -41,11 +41,15 @@ img, video { display: block; max-width: 100%; }
 .shell { display: grid; grid-template-columns: 340px minmax(0, 1fr); }
 .side { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; background: var(--menu); border-right: 1px solid var(--line); padding: 24px 12px; }
 .side::-webkit-scrollbar { display: none; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; margin: 0 12px 24px; border: 1px solid var(--line); }
+.tabs button { min-height: 44px; padding: 0 8px; white-space: nowrap; }
+.tabs button + button { border-left: 1px solid var(--line); }
+.tabs button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
 h1 { font: 500 1.5rem/1.25 var(--brand); letter-spacing: -0.02em; padding: 0 12px 12px; }
 .legend { padding: 0 12px 16px; line-height: 1.75; }
-#index a { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 12px; text-decoration: none; line-height: 1.3; }
-#index a[aria-current] { background: var(--surface); }
-#index .name { flex: 1; min-width: 0; }
+.index li a { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 12px; text-decoration: none; line-height: 1.3; }
+.index li a[aria-current] { background: var(--surface); }
+.index .name { flex: 1; min-width: 0; }
 .rank { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 24px; }
 .missing { display: inline-block; font-size: 0.8125rem; font-weight: 600; line-height: 1; padding: 5px 7px; background: var(--text); color: var(--bg); white-space: nowrap; }
 
@@ -187,6 +191,17 @@ td:last-child { padding-right: 0; color: var(--text); }
 .quick-row button + button { border-left: 1px solid var(--line); }
 .quick-row button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
 
+/* ---------- New edits ---------- */
+.screen { min-width: 0; }
+.screen figcaption { color: var(--muted); font-size: 1rem; padding-bottom: 8px; }
+.clip { position: relative; display: block; width: 100%; border: 1px solid var(--line); overflow: hidden; }
+.clip video { width: 100%; height: auto; }
+.clip .i { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; padding: 18px; background: var(--text); color: var(--bg); opacity: 0; }
+.clip.paused .i { opacity: 1; }
+/* An iPad and a phone of the same height, side by side. */
+.two { display: grid; grid-template-columns: minmax(0, 695fr) minmax(0, 462fr); gap: 24px; }
+.narrow { max-width: 520px; }
+
 /* ---------- Narrower windows ---------- */
 @media (max-width: 860px) {
   .shell { grid-template-columns: minmax(0, 1fr); }
@@ -197,7 +212,8 @@ td:last-child { padding-right: 0; color: var(--text); }
   .says { font-size: 1.125rem; }
 }
 @media (max-width: 600px) {
-  .form, .pay, .devices, .tiles { grid-template-columns: minmax(0, 1fr); }
+  .form, .pay, .devices, .tiles, .two { grid-template-columns: minmax(0, 1fr); }
+  .two .screen + .screen { max-width: 260px; }
   .form > .shot, .pay > .shot { max-width: 260px; }
   .device { min-height: 0; }
   .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
