@@ -7,6 +7,7 @@ export const EDITS = [
   { id: 'shop', title: 'Shop', says: 'Gem packs and subscriptions on one page. A pack lights up under the cursor and opens the checkout.', link: inApp('Shop') },
   { id: 'checkout', title: 'Checkout', says: 'Pay with Google Pay, Link or a card without leaving the shop.', link: inApp('Shop, any pack') },
   { id: 'roll', title: 'Roll countdown', says: 'Roll a character once a day. The card then counts down to the next one.', link: inApp('Home, the Roll card') },
+  { id: 'generate-timer', title: 'Generate characters countdown', says: 'Once today’s characters are used, the Generate characters row counts down instead of opening an empty screen.', link: inApp('Create, Add a character') },
   { id: 'gem-check', title: 'Gem check', says: 'A look that is not a preset asks before it takes gems.', link: inApp('Home, right-click a card') },
 ];
 
@@ -57,5 +58,6 @@ export const CLIPS = {
       device('Phone, tap', 'shop-phone', 'a tap on the 100 dollar pack opens the checkout', 780, 1688))),
   checkout: (at) => at.append(h('div', { class: 'narrow' }, clip('checkout', 'an email is typed, the test card is filled in, and Buy is pressed', 1216, 1648))),
   roll: (at) => at.append(clip('roll', 'a click on Roll deals Noelle, and the card starts to count down from 24 hours', 1552, 432)),
+  'generate-timer': (at) => at.append(clip('generate-timer', 'Generate characters deals three cards, one is added to the chat, and opening Add a character again shows the countdown timer on the Generate characters row', 1728, 1200)),
   'gem-check': (at) => at.append(clip('gem-check', 'a right click on a card, the word rainbow, and the question whether to use 5 gems or to make an image for 20', 1552, 804)),
 };
