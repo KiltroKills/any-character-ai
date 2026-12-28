@@ -8,7 +8,7 @@ const picture = (src, alt, width, height, attrs = {}) => h('img', { class: 'shot
 
 /** A message of a character. `more` goes under the bubble. */
 const says = (id, name, text, ...more) =>
-  h('div', { class: 'msg' }, face(id), h('div', { class: 'col' }, h('span', { class: 'who' }, name), h('div', { class: 'bubble' }, typeof text === 'string' ? words(text) : text), more));
+  h('div', { class: id ? 'msg' : 'msg no-face' }, id && face(id), h('div', { class: 'col' }, h('span', { class: 'who' }, name), h('div', { class: 'bubble' }, typeof text === 'string' ? words(text) : text), more));
 const you = (text, name = 'You') => h('div', { class: 'msg me' }, h('div', { class: 'col' }, h('span', { class: 'who' }, name), h('div', { class: 'bubble' }, text)));
 const chat = (...children) => h('div', { class: 'chat' }, children);
 
@@ -16,12 +16,27 @@ const chat = (...children) => h('div', { class: 'chat' }, children);
 
 function chatReplies(at) {
   const stage = h('div', { class: 'stage', 'aria-live': 'polite' });
+  const buttons = [];
   const draw = (id) => {
+    buttons.forEach(({ id: bid, el }) => el.setAttribute('aria-pressed', String(bid === id)));
     const way = WAYS.find((one) => one.id === id);
-    stage.replaceChildren(chat(you(words(way.you)), says('noelle', 'Noelle', h('div', { class: 'beats' }, way.beats.flatMap(({ at: beats, text }) => [
-      h('span', { class: 'beat' }, beats.map((i) => h('span', {}, BEATS[i]))), h('div', {}, words(text))])))));
+    const empty = '(Empty box: Send pressed with nothing typed)';
+    stage.replaceChildren(
+      h('p', { class: 'note-examples' }, h('b', {}, way.turn + ' · ' + way.who), h('span', {}, way.form + ' — ' + way.stats)),
+      chat(you(words(way.you || empty)), says(way.face, way.who, h('div', { class: 'beats' }, way.beats.flatMap(({ at: beats, text }) => [
+        h('span', { class: 'beat' }, beats.map((i) => h('span', {}, BEATS[i]))), h('div', {}, words(text))])))),
+    );
   };
-  at.append(pick('How you write', WAYS, draw), stage);
+  const row = (label, group) => {
+    const el = h('div', { class: 'pick', role: 'group', 'aria-label': label });
+    WAYS.filter((one) => one.group === group).forEach((one) => {
+      const button = h('button', { type: 'button', onclick: () => draw(one.id) }, one.label);
+      buttons.push({ id: one.id, el: button });
+      el.append(button);
+    });
+    return el;
+  };
+  at.append(row('How you write', 'chat'), row('Sexual RP', 'sexual'), stage);
   draw(WAYS[0].id);
 }
 

@@ -80,6 +80,7 @@ h2 { font: 500 1.875rem/1.25 var(--brand); letter-spacing: -0.02em; }
 
 .chat { display: grid; gap: 16px; }
 .msg { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+.msg.no-face { grid-template-columns: minmax(0, 1fr); }
 .face { border-radius: 50%; object-fit: cover; object-position: 50% 15%; flex: none; }
 .col { display: grid; gap: 4px; justify-items: start; min-width: 0; }
 .who { display: inline-flex; align-items: center; gap: 4px; font: 500 1.0625rem/1.5 var(--name); }
