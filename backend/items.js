@@ -49,6 +49,11 @@ export const ITEMS = [
     link: inApp('any chat, the photo button'),
   },
   {
+    id: 'locked-photos', title: 'Blurred photo when out of gems', isMissing: true,
+    says: 'Out of gems, a locked photo is not the real image: it samples the colour palette from the character’s profile photo and builds an extremely blurred, nude-toned wash from those colours.',
+    link: inApp('any chat, the photo button'),
+  },
+  {
     id: 'your-photos', title: 'Photos you send',
     says: 'Send a photo and the character sees what is in it.',
     link: inApp('any chat, the photo button'),

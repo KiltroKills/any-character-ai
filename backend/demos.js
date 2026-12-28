@@ -222,6 +222,392 @@ function yourPhotos(at) {
   ));
 }
 
+/* ---------- 10. Blurred photo when out of gems ---------- */
+
+/* Each example builds an extremely blurred, nude-toned colour field dominated by
+   warm tan and skin tones matched to the character’s own skin colour, with subtle
+   ambient and accent washes from their profile photo along the outer edges —
+   never the source image itself. */
+const LOCKED_EXAMPLES = [
+  {
+    id: 'yuki', name: 'Yuki',
+    line: '*She sends it with the light still low.* "Almost as sweet as the petals."',
+    layout: {
+      angle: 138,
+      base: ['nudeLight', 'nudeMid', 'nudeDeep'],
+      blur: 12,
+      shapes: [
+        // Subtle profile-palette edges (soft sakura blush & faint sky tint at outer corners only)
+        { x: 0.02, y: 0.04, rx: 0.42, ry: 0.34, rot: -14, col: 'accent', a: 0.56 },
+        { x: 0.96, y: 0.08, rx: 0.44, ry: 0.36, rot: 14, col: 'tint', a: 0.62 },
+        { x: 0.98, y: 0.78, rx: 0.44, ry: 0.50, rot: 8, col: 'dark', a: 0.64 },
+        // Dominant warm peach-tan skin tones matching Yuki’s skin colour across the whole card
+        { x: 0.44, y: 0.44, rx: 0.66, ry: 0.64, rot: -14, col: 'nudeMid', a: 0.98 },
+        { x: 0.56, y: 0.76, rx: 0.64, ry: 0.56, rot: 10, col: 'nudeTan', a: 0.96 },
+        { x: 0.24, y: 0.72, rx: 0.50, ry: 0.46, rot: -10, col: 'nudeMid', a: 0.88 },
+        // Warm tan/caramel shadow depth (like heavily blurred skin folds in SafeSearch)
+        { x: 0.72, y: 0.52, rx: 0.44, ry: 0.38, rot: -16, col: 'nudeDeep', a: 0.82 },
+        { x: 0.22, y: 0.92, rx: 0.46, ry: 0.36, rot: 12, col: 'nudeDeep', a: 0.76 },
+        // Soft sunlit skin highlights blended deeply into the tan tones
+        { x: 0.38, y: 0.36, rx: 0.40, ry: 0.34, rot: -20, col: 'nudeHighlight', a: 0.92 },
+        { x: 0.52, y: 0.74, rx: 0.42, ry: 0.34, rot: -14, col: 'nudeLight', a: 0.88 },
+        { x: 0.36, y: 0.34, rx: 0.24, ry: 0.20, rot: -18, col: 'nudeGlow', a: 0.78 },
+      ],
+    },
+  },
+  {
+    id: 'luca', name: 'Luca',
+    line: '*The lounge lamp stays warm on him.* "Take your time."',
+    layout: {
+      angle: 126,
+      base: ['nudeTan', 'nudeMid', 'nudeDeep'],
+      blur: 12,
+      shapes: [
+        // Subtle profile-palette edges (soft burgundy warmth top-left, olive shadow top-right, dark edge)
+        { x: 0.04, y: 0.08, rx: 0.46, ry: 0.40, rot: -16, col: 'accent', a: 0.68 },
+        { x: 0.96, y: 0.06, rx: 0.44, ry: 0.36, rot: 12, col: 'ambient', a: 0.62 },
+        { x: 0.98, y: 0.66, rx: 0.46, ry: 0.56, rot: 6, col: 'dark', a: 0.74 },
+        // Dominant warm golden-tan skin tones matching Luca’s skin colour
+        { x: 0.48, y: 0.50, rx: 0.68, ry: 0.66, rot: 14, col: 'nudeMid', a: 0.98 },
+        { x: 0.38, y: 0.80, rx: 0.64, ry: 0.54, rot: -12, col: 'nudeTan', a: 0.96 },
+        { x: 0.68, y: 0.36, rx: 0.48, ry: 0.44, rot: 10, col: 'nudeTan', a: 0.88 },
+        // Rich warm bronze/terracotta skin shadow depth
+        { x: 0.20, y: 0.60, rx: 0.44, ry: 0.38, rot: 16, col: 'nudeDeep', a: 0.84 },
+        { x: 0.76, y: 0.88, rx: 0.46, ry: 0.36, rot: -14, col: 'nudeDeep', a: 0.82 },
+        // Soft sunlit golden-tan highlights
+        { x: 0.54, y: 0.40, rx: 0.42, ry: 0.34, rot: 18, col: 'nudeHighlight', a: 0.92 },
+        { x: 0.40, y: 0.76, rx: 0.42, ry: 0.34, rot: 14, col: 'nudeLight', a: 0.86 },
+        { x: 0.56, y: 0.38, rx: 0.24, ry: 0.20, rot: 16, col: 'nudeGlow', a: 0.78 },
+      ],
+    },
+  },
+  {
+    id: 'vesper', name: 'Vesper',
+    line: '*Candlelight along the shelf, rain against the glass.* "Still awake?"',
+    layout: {
+      angle: 148,
+      base: ['nudeTan', 'nudeMid', 'dark'],
+      blur: 12,
+      shapes: [
+        // Subtle profile-palette edges (muted violet ambient hint at top, warm candle glow, dark lower-right)
+        { x: 0.14, y: 0.02, rx: 0.44, ry: 0.30, rot: -12, col: 'accent', a: 0.54 },
+        { x: 0.92, y: 0.06, rx: 0.40, ry: 0.30, rot: 14, col: 'accent', a: 0.46 },
+        { x: 0.04, y: 0.38, rx: 0.38, ry: 0.34, rot: -10, col: 'tint', a: 0.64 },
+        { x: 0.96, y: 0.80, rx: 0.48, ry: 0.52, rot: 10, col: 'dark', a: 0.82 },
+        // Dominant warm ivory-tan & caramel skin tones matching Vesper’s candlelit skin
+        { x: 0.46, y: 0.48, rx: 0.68, ry: 0.64, rot: -16, col: 'nudeMid', a: 0.98 },
+        { x: 0.36, y: 0.80, rx: 0.64, ry: 0.54, rot: -12, col: 'nudeTan', a: 0.96 },
+        { x: 0.66, y: 0.58, rx: 0.48, ry: 0.44, rot: -10, col: 'nudeTan', a: 0.88 },
+        // Warm cocoa-tan contour depth
+        { x: 0.72, y: 0.62, rx: 0.44, ry: 0.38, rot: -16, col: 'nudeDeep', a: 0.82 },
+        { x: 0.62, y: 0.94, rx: 0.46, ry: 0.36, rot: 12, col: 'nudeDeep', a: 0.78 },
+        // Soft candlelit warm skin highlights
+        { x: 0.42, y: 0.44, rx: 0.42, ry: 0.34, rot: -20, col: 'nudeHighlight', a: 0.92 },
+        { x: 0.34, y: 0.76, rx: 0.40, ry: 0.32, rot: -14, col: 'nudeLight', a: 0.86 },
+        { x: 0.40, y: 0.42, rx: 0.24, ry: 0.20, rot: -18, col: 'nudeGlow', a: 0.76 },
+      ],
+    },
+  },
+];
+
+const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+const mixRgb = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const rgbDist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const hueDist = (a, b) => { const d = Math.abs(a - b) % 360; return Math.min(d, 360 - d); };
+const cssRgb = ([r, g, b], a = 1) => 'rgba(' + Math.round(r) + ',' + Math.round(g) + ',' + Math.round(b) + ',' + a + ')';
+const hexOf = ([r, g, b]) => '#' + [r, g, b].map((v) => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('');
+
+function rgbToHsl([r, g, b]) {
+  const rn = r / 255, gn = g / 255, bn = b / 255;
+  const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+  const l = (max + min) / 2;
+  if (max === min) return [0, 0, l];
+  const d = max - min;
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  let h = max === rn ? (gn - bn) / d + (gn < bn ? 6 : 0) : max === gn ? (bn - rn) / d + 2 : (rn - gn) / d + 4;
+  return [h * 60, s, l];
+}
+
+function hslToRgb([h, s, l]) {
+  const hn = ((h % 360) + 360) % 360;
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs(((hn / 60) % 2) - 1));
+  const m = l - c / 2;
+  const [r, g, b] = hn < 60 ? [c, x, 0] : hn < 120 ? [x, c, 0] : hn < 180 ? [0, c, x] : hn < 240 ? [0, x, c] : hn < 300 ? [x, 0, c] : [c, 0, x];
+  return [(r + m) * 255, (g + m) * 255, (b + m) * 255];
+}
+
+/** Pulls the ambient, accent, shadow and skin palette straight from a character’s profile photo. */
+function extractPalette(img) {
+  const w = 48, hgt = 64;
+  const off = document.createElement('canvas');
+  off.width = w;
+  off.height = hgt;
+  const ctx = off.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0, w, hgt);
+  const { data } = ctx.getImageData(0, 0, w, hgt);
+
+  let sr = 0, sg = 0, sb = 0, sw = 0;
+  let ar = 0, ag = 0, ab = 0, aw = 0;
+  const darks = [];
+  const bins = new Map();
+
+  for (let y = 0; y < hgt; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      const rgb = [data[i], data[i + 1], data[i + 2]];
+      const [hue, sat, lum] = rgbToHsl(rgb);
+      const nx = x / w, ny = y / hgt;
+
+      // Border pixels describe the portrait’s room/sky ambient colour.
+      if (ny < 0.24 || nx < 0.18 || nx > 0.82) {
+        const bw = lum > 0.10 && lum < 0.94 ? 1 : 0.35;
+        ar += rgb[0] * bw; ag += rgb[1] * bw; ab += rgb[2] * bw; aw += bw;
+      }
+
+      // Skin pixels weighted toward the face/neck region.
+      const isWarmHue = hue <= 42 || hue >= 346;
+      if (isWarmHue && rgb[0] > 85 && rgb[0] > rgb[1] && rgb[1] >= rgb[2] - 4 && (rgb[0] - rgb[2]) > 14 && sat >= 0.10 && sat <= 0.72 && lum >= 0.24 && lum <= 0.88) {
+        const dx = (nx - 0.5) / 0.24;
+        const dy = (ny - 0.36) / 0.24;
+        const fw = Math.exp(-0.5 * (dx * dx + dy * dy)) + 0.08;
+        sr += rgb[0] * fw; sg += rgb[1] * fw; sb += rgb[2] * fw; sw += fw;
+      }
+
+      if (lum < 0.24) darks.push([lum, rgb]);
+
+      const key = ((rgb[0] >> 4) << 8) | ((rgb[1] >> 4) << 4) | (rgb[2] >> 4);
+      let bucket = bins.get(key);
+      if (!bucket) { bucket = { r: 0, g: 0, b: 0, n: 0 }; bins.set(key, bucket); }
+      bucket.r += rgb[0]; bucket.g += rgb[1]; bucket.b += rgb[2]; bucket.n += 1;
+    }
+  }
+
+  const ambient = aw > 0 ? [ar / aw, ag / aw, ab / aw] : [96, 86, 84];
+  const rawSkin = sw > 4 ? [sr / sw, sg / sw, sb / sw] : [206, 152, 130];
+
+  darks.sort((a, b) => a[0] - b[0]);
+  const darkTake = Math.max(1, Math.floor(darks.length * 0.4));
+  let dr = 0, dg = 0, db = 0;
+  for (let i = 0; i < darkTake; i++) { dr += darks[i][1][0]; dg += darks[i][1][1]; db += darks[i][1][2]; }
+  const darkRaw = darks.length ? [dr / darkTake, dg / darkTake, db / darkTake] : [30, 22, 24];
+  const [ambH] = rgbToHsl(ambient);
+  const [dh, ds, dl] = rgbToHsl(darkRaw);
+  const dark = hslToRgb([ds < 0.08 ? ambH : dh, clamp(ds * 1.1, 0.14, 0.38), clamp(dl, 0.09, 0.16)]);
+
+  const ranked = [...bins.values()]
+    .filter((b) => b.n >= 4)
+    .map((b) => {
+      const rgb = [b.r / b.n, b.g / b.n, b.b / b.n];
+      const [hue, sat, lum] = rgbToHsl(rgb);
+      const chroma = (Math.max(...rgb) - Math.min(...rgb)) / 255;
+      return { rgb, hue, sat, lum, chroma, n: b.n, score: Math.pow(chroma + 0.03, 1.5) * Math.pow(sat + 0.05, 0.65) * Math.pow(b.n, 0.30) };
+    })
+    .sort((a, b) => b.score - a.score);
+
+  const pickDistinct = (avoid, minDist, fallback, avoidHue, minHue = 0) => {
+    for (const c of ranked) {
+      if (c.lum < 0.11 || c.lum > 0.93) continue;
+      if (minHue && avoidHue !== undefined && hueDist(c.hue, avoidHue) < minHue) continue;
+      if (avoid.every((ref) => rgbDist(c.rgb, ref) >= minDist)) return c.rgb;
+    }
+    return fallback;
+  };
+
+  const accentRaw = pickDistinct([dark, ambient], 42, pickDistinct([dark], 36, ambient));
+  const [ah, as, al] = rgbToHsl(accentRaw);
+  const accent = hslToRgb([ah, clamp(as * 0.92, 0.20, 0.68), clamp(al, 0.22, 0.74)]);
+  const tintRaw = pickDistinct([accentRaw, dark, ambient], 46, pickDistinct([accentRaw, dark], 40, ambient), ah, 36);
+  const [th, ts, tl] = rgbToHsl(tintRaw);
+  const tint = hslToRgb([th, clamp(ts * 0.92, 0.18, 0.68), clamp(tl, 0.36, 0.80)]);
+
+  // Warm skin and tan ladder anchored directly to the character’s real sampled skin colour.
+  const skinWarm = mixRgb(rawSkin, [210, 158, 124], 0.30);
+  const [sh, ss, sl] = rgbToHsl(skinWarm);
+  const tanHue = sh > 45 && sh < 340 ? 22 : sh >= 340 ? ((sh - 360) * 0.3 + 18 + 360) % 360 : clamp(sh, 15, 28);
+  const nudeMid = hslToRgb([tanHue, clamp(ss * 1.18, 0.34, 0.52), clamp(sl * 0.92, 0.50, 0.64)]);
+  const nudeTan = hslToRgb([(tanHue + 4) % 360, clamp(ss * 1.24, 0.36, 0.54), clamp(sl * 0.76, 0.40, 0.54)]);
+  const nudeLight = hslToRgb([(tanHue + 2) % 360, clamp(ss * 1.12, 0.36, 0.54), clamp(sl * 1.04, 0.64, 0.76)]);
+  const nudeHighlight = hslToRgb([(tanHue + 3) % 360, clamp(ss * 1.15, 0.40, 0.60), clamp(sl * 1.12, 0.72, 0.84)]);
+  const nudeGlow = hslToRgb([(tanHue + 4) % 360, clamp(ss * 1.08, 0.42, 0.64), clamp(sl * 1.18, 0.80, 0.90)]);
+  const nudeDeep = hslToRgb([(tanHue - 2 + 360) % 360, clamp(ss * 1.28, 0.34, 0.54), clamp(sl * 0.50, 0.25, 0.36)]);
+
+  return {
+    ambient, accent, tint, dark, nudeGlow, nudeHighlight, nudeLight, nudeMid, nudeTan, nudeDeep,
+    swatches: [
+      { label: 'Ambient', rgb: ambient },
+      { label: 'Accent', rgb: accent },
+      { label: 'Skin', rgb: rawSkin },
+      { label: 'Warm tan', rgb: nudeTan },
+      { label: 'Highlight', rgb: nudeHighlight },
+      { label: 'Shadow', rgb: nudeDeep },
+    ],
+  };
+}
+
+/** Fast separable 3-pass box blur (Gaussian equivalent) on an RGBA buffer. */
+function blurRgba(src, w, hgt, radius) {
+  const tmp = new Uint8ClampedArray(src.length);
+  const dst = new Uint8ClampedArray(src);
+  const span = radius * 2 + 1;
+
+  for (let pass = 0; pass < 3; pass++) {
+    for (let y = 0; y < hgt; y++) {
+      const row = y * w;
+      let r = 0, g = 0, b = 0;
+      for (let k = -radius; k <= radius; k++) {
+        const idx = (row + clamp(k, 0, w - 1)) * 4;
+        r += dst[idx]; g += dst[idx + 1]; b += dst[idx + 2];
+      }
+      for (let x = 0; x < w; x++) {
+        const out = (row + x) * 4;
+        tmp[out] = r / span; tmp[out + 1] = g / span; tmp[out + 2] = b / span; tmp[out + 3] = 255;
+        const rem = (row + clamp(x - radius, 0, w - 1)) * 4;
+        const add = (row + clamp(x + radius + 1, 0, w - 1)) * 4;
+        r += dst[add] - dst[rem]; g += dst[add + 1] - dst[rem + 1]; b += dst[add + 2] - dst[rem + 2];
+      }
+    }
+    for (let x = 0; x < w; x++) {
+      let r = 0, g = 0, b = 0;
+      for (let k = -radius; k <= radius; k++) {
+        const idx = (clamp(k, 0, hgt - 1) * w + x) * 4;
+        r += tmp[idx]; g += tmp[idx + 1]; b += tmp[idx + 2];
+      }
+      for (let y = 0; y < hgt; y++) {
+        const out = (y * w + x) * 4;
+        dst[out] = r / span; dst[out + 1] = g / span; dst[out + 2] = b / span; dst[out + 3] = 255;
+        const rem = (clamp(y - radius, 0, hgt - 1) * w + x) * 4;
+        const add = (clamp(y + radius + 1, 0, hgt - 1) * w + x) * 4;
+        r += tmp[add] - tmp[rem]; g += tmp[add + 1] - tmp[rem + 1]; b += tmp[add + 2] - tmp[rem + 2];
+      }
+    }
+  }
+  return dst;
+}
+
+/** Paints an abstract, extremely blurred nude-toned wash solely from the extracted palette — never the source photo. */
+function paintPaletteBlur(canvas, palette, layout) {
+  const vw = 72, vh = 96, pad = 30;
+  const pw = vw + pad * 2, ph = vh + pad * 2;
+  const work = document.createElement('canvas');
+  work.width = pw;
+  work.height = ph;
+  const wctx = work.getContext('2d', { willReadFrequently: true });
+
+  const rad = (layout.angle * Math.PI) / 180;
+  const gx = Math.cos(rad) * pw * 0.5, gy = Math.sin(rad) * ph * 0.5;
+  const base = wctx.createLinearGradient(pw / 2 - gx, ph / 2 - gy, pw / 2 + gx, ph / 2 + gy);
+  base.addColorStop(0, cssRgb(palette[layout.base[0]]));
+  base.addColorStop(0.5, cssRgb(palette[layout.base[1]]));
+  base.addColorStop(1, cssRgb(palette[layout.base[2]]));
+  wctx.fillStyle = base;
+  wctx.fillRect(0, 0, pw, ph);
+
+  for (const s of layout.shapes) {
+    const cx = pad + s.x * vw;
+    const cy = pad + s.y * vh;
+    const rx = s.rx * vw;
+    const ry = s.ry * vh;
+    const col = palette[s.col];
+    wctx.save();
+    wctx.translate(cx, cy);
+    wctx.rotate((s.rot * Math.PI) / 180);
+    wctx.scale(rx, ry);
+    const grad = wctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    grad.addColorStop(0, cssRgb(col, s.a));
+    grad.addColorStop(0.55, cssRgb(col, s.a * 0.52));
+    grad.addColorStop(1, cssRgb(col, 0));
+    wctx.fillStyle = grad;
+    wctx.beginPath();
+    wctx.arc(0, 0, 1, 0, Math.PI * 2);
+    wctx.fill();
+    wctx.restore();
+  }
+
+  const imgData = wctx.getImageData(0, 0, pw, ph);
+  imgData.data.set(blurRgba(imgData.data, pw, ph, layout.blur));
+  wctx.putImageData(imgData, 0, 0);
+
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(work, pad, pad, vw, vh, 0, 0, canvas.width, canvas.height);
+
+  // Subtle deterministic micro-dither removes 8-bit gradient banding.
+  const out = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const d = out.data;
+  let state = (layout.angle * 2654435761) >>> 0;
+  for (let i = 0; i < d.length; i += 4) {
+    state = (state * 1664525 + 1013904223) >>> 0;
+    const n = ((state >>> 24) / 255 - 0.5) * 3.5;
+    d[i] = clamp(d[i] + n, 0, 255);
+    d[i + 1] = clamp(d[i + 1] + n, 0, 255);
+    d[i + 2] = clamp(d[i + 2] + n, 0, 255);
+  }
+  ctx.putImageData(out, 0, 0);
+}
+
+function lockedPhotos(at) {
+  let showPaywall = true;
+  const gem = (size) => h('img', { class: 'gem', src: 'film/gem-heart-4x.png', alt: '', width: size, height: size });
+  const grid = h('div', { class: 'locked-grid' });
+  const cards = [];
+
+  const loadTasks = LOCKED_EXAMPLES.map((example) => {
+    const canvas = h('canvas', {
+      class: 'locked-blur', width: 360, height: 480,
+      role: 'img', 'aria-label': 'Extremely blurred nude-toned wash built from ' + example.name + '’s profile palette',
+    });
+    const swatches = h('div', { class: 'locked-swatches', 'aria-label': 'Colours sampled from profile photo' });
+    const veil = h('div', { class: 'locked-veil' },
+      gem(30),
+      h('b', {}, 'You need 20 more gems!'),
+      h('a', { class: 'locked-get', href: '#gems' }, 'Get gems'));
+    const media = h('div', { class: 'locked-media' }, canvas, veil);
+    const thumb = h('img', { class: 'locked-thumb', src: 'assets/people/' + example.id + '.webp', alt: example.name + '’s profile photo', width: 42, height: 56 });
+    const card = h('figure', { class: 'locked-card' },
+      h('div', { class: 'locked-head' },
+        thumb,
+        h('div', { class: 'locked-meta' }, h('b', {}, example.name), swatches)),
+      media,
+      h('p', { class: 'locked-say' }, words(example.line)));
+    cards.push({ media, veil });
+    grid.append(card);
+
+    return new Promise((resolve) => {
+      const render = () => {
+        if (thumb.naturalWidth) {
+          const palette = extractPalette(thumb);
+          paintPaletteBlur(canvas, palette, example.layout);
+          swatches.replaceChildren(...palette.swatches.map(({ label, rgb }) => {
+            const hex = hexOf(rgb);
+            return h('span', { class: 'locked-swatch', style: 'background:' + hex, title: label + ' ' + hex });
+          }));
+        }
+        resolve();
+      };
+      if (thumb.complete) render();
+      else { thumb.addEventListener('load', render, { once: true }); thumb.addEventListener('error', () => resolve(), { once: true }); }
+    });
+  });
+
+  const sync = () => {
+    for (const { media } of cards) media.classList.toggle('bare', !showPaywall);
+  };
+
+  at.append(
+    h('div', { class: 'bar rows' },
+      h('span', { class: 'label' }, 'Wallet'), h('span', { class: 'wallet' }, gem(20), '0 gems, a photo costs 20'),
+      h('span', { class: 'label' }, 'View'), pick('View', [
+        { id: 'paywall', label: 'With paywall' },
+        { id: 'bare', label: 'Blur only' },
+      ], (id) => { showPaywall = id === 'paywall'; sync(); })),
+    grid,
+    h('p', { class: 'note-examples' }, h('b', {}, 'PAYWALL'), 'Generated purely from the profile photo’s colour palette plus a matched nude tone — never a blur of the real image.'));
+
+  return Promise.all(loadTasks);
+}
+
 /* ---------- 11. New character from a photo ---------- */
 
 const FORM = [
@@ -424,6 +810,6 @@ function edit(at) {
 
 export const DEMOS = {
   chat: chatReplies, introductions, characters, another, style, memories, 'playing-as': playingAs, 'time-and-place': timeAndPlace, 'their-photos': theirPhotos,
-  'your-photos': yourPhotos, 'from-photo': fromPhoto, account, gems, videos, language, 'page-styles': pageStyles,
+  'locked-photos': lockedPhotos, 'your-photos': yourPhotos, 'from-photo': fromPhoto, account, gems, videos, language, 'page-styles': pageStyles,
   reports, edit,
 };
