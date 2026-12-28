@@ -299,22 +299,37 @@ function reports(at) {
 
 /* ---------- 18. Right-click edit ---------- */
 
-const LOOKS = ['Rainbow', 'Candy cane', 'Old newspaper', 'Northern lights'];
+/** What a look costs, in gems: colours and edges are cheap, and a picture that has to be made is not. */
+const COSTS = { style: 5, picture: 20 };
+const LOOKS = [
+  ...['Rainbow', 'Candy cane', 'Old newspaper', 'Northern lights'].map((name) => ({ name, kind: 'style' })),
+  ...['Kawaii Anime', 'Feels like a dream'].map((name) => ({ name, kind: 'picture' })),
+];
 
 function edit(at) {
   const plain = () => ({ ivy: '', lenore: '' });
   let worn = plain();
   let past = [];
   let isEvery = false;
-  let text = LOOKS[0];
+  let text = 'Kawaii Anime';
   const stage = h('div', { class: 'tiles' });
   const input = h('input', { type: 'text', value: text, 'aria-label': 'How this card should look', placeholder: 'How should this card look?', maxlength: 60, oninput: () => { text = input.value; note(); }, onkeydown: (e) => { if (e.key === 'Enter') apply(); } });
   const status = h('p', { class: 'quick-note', role: 'status' });
   const undo = h('button', { type: 'button', onclick: () => { worn = past.pop() ?? worn; draw(); } }, icon('undo'), 'Undo');
   const scopes = [false, true].map((every) => h('button', { type: 'button', onclick: () => { isEvery = every; draw(); } }, every ? 'Every card' : 'This card'));
 
-  const known = () => LOOKS.find((look) => look.toLowerCase() === text.trim().toLowerCase());
-  const note = () => { status.textContent = !text.trim() ? '' : !known() ? 'This example only knows ' + LOOKS.join(', ') + '. The real one takes any words.' : 'Not a preset. Costs 5 gems to style.'; };
+  const gem = () => h('img', { src: 'film/gem-heart-4x.png', alt: '', width: 20, height: 20 });
+  const ok = h('button', { type: 'button', class: 'quick-ok', onclick: () => apply() });
+
+  const known = () => LOOKS.find(({ name }) => name.toLowerCase() === text.trim().toLowerCase());
+  function note() {
+    const look = known();
+    const cost = look && COSTS[look.kind];
+    status.textContent = !text.trim() ? '' : !look ? 'This example only knows the looks above. The real one takes any words.'
+      : look.kind === 'picture' ? 'Requires image generation. Costs ' + cost + ' gems.' : 'Not a preset. Costs ' + cost + ' gems to style.';
+    ok.replaceChildren(icon('check'), ...(cost ? [gem(), String(cost)] : []));
+    ok.setAttribute('aria-label', cost ? 'Apply for ' + cost + ' gems' : 'Apply');
+  }
   function apply() {
     if (!known()) return note();
     past.push({ ...worn });
@@ -333,13 +348,16 @@ function edit(at) {
     note();
   }
   at.append(
-    h('div', { class: 'pick', role: 'group', 'aria-label': 'Try' }, LOOKS.map((look) => h('button', { type: 'button', onclick: () => { text = input.value = look; apply(); } }, look))),
+    h('div', { class: 'bar rows' }, [['style', 'New style'], ['picture', 'New image']].flatMap(([kind, label]) => [
+      h('span', { class: 'label price' }, label, gem(), String(COSTS[kind])),
+      h('div', { class: 'pick', role: 'group', 'aria-label': label + ', ' + COSTS[kind] + ' gems' }, LOOKS.filter((look) => look.kind === kind).map(({ name }) =>
+        h('button', { type: 'button', onclick: () => { text = input.value = name; apply(); } }, name)))])),
     stage,
     h('div', { class: 'quick' },
-      h('div', { class: 'quick-say' }, input, h('button', { type: 'button', class: 'quick-ok', 'aria-label': 'Apply for 5 gems', onclick: apply }, icon('check'), h('img', { src: 'film/gem-heart-4x.png', alt: '', width: 20, height: 20 }), '5')),
+      h('div', { class: 'quick-say' }, input, ok),
       status,
       h('div', { class: 'quick-row' }, scopes, undo)));
-  worn.ivy = LOOKS[0];
+  worn.ivy = text;
   past.push(plain());
   draw();
 }

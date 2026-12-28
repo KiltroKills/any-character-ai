@@ -4,17 +4,17 @@ const inApp = (where) => ({ label: 'In the app: ' + where, href: APP });
 
 export const ITEMS = [
   {
-    id: 'chat', title: 'Chat replies', isMissing: true,
+    id: 'chat', title: 'Chat replies',
     says: 'Every reply reacts, picks up what you said, moves the scene on and hands it back to you.',
     link: inApp('any chat'),
   },
   {
-    id: 'introductions', title: 'Introductions', isMissing: true,
+    id: 'introductions', title: 'Introductions',
     says: 'A new chat opens with an introduction written for that character and scene.',
     link: { label: 'See the examples in a chat', href: 'https://kiltrokills.github.io/introduction-examples/' },
   },
   {
-    id: 'characters', title: 'Characters', isMissing: true,
+    id: 'characters', title: 'Characters',
     says: 'Superbot characters that fit the theme of the page. Once someone is on it, the ones most like them.',
     link: inApp('Home, the Roll card'),
   },

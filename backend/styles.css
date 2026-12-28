@@ -67,6 +67,7 @@ h2 { font: 500 1.875rem/1.25 var(--brand); letter-spacing: -0.02em; }
 .bar { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .bar.rows { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; }
 .label { color: var(--muted); font-size: 1rem; }
+.price { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; }
 .pick { display: flex; flex-wrap: wrap; gap: 4px; }
 .pick button { display: inline-flex; align-items: center; gap: 8px; min-height: var(--target); padding: 0 12px; border: 1px solid var(--line); font-size: 1rem; }
 .pick button:hover { border-color: var(--muted); }
@@ -169,6 +170,9 @@ td:last-child { padding-right: 0; color: var(--text); }
 .look-old-newspaper img { filter: grayscale(1) contrast(1.15) sepia(0.25); }
 .look-old-newspaper b { font-family: Georgia, 'Times New Roman', serif; font-size: 1.25rem; border-bottom: 1px solid #221d14; margin-bottom: 4px; }
 .look-old-newspaper span { font-family: Georgia, 'Times New Roman', serif; }
+.look-kawaii-anime { border-color: #f7a8c4; background: #f8cfd8 url('assets/scenes/kawaii.webp') right center / cover; color: #4a2342; }
+.look-feels-like-a-dream { border-color: #8c7bb8; background: #16213a url('assets/scenes/dream.webp') right center / cover; }
+.look-kawaii-anime span, .look-feels-like-a-dream span { max-width: 120px; }
 .look-northern-lights { border-color: #3ad6a0; background: linear-gradient(200deg, #0c5a4a, #123a63 45%, #2f1a55 75%, #060a18); }
 
 .quick { justify-self: center; width: 100%; max-width: 440px; border: 1px solid var(--ring); background: var(--surface); }
