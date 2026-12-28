@@ -1,0 +1,88 @@
+{
+  "examples": [
+    {
+      "id": "renna",
+      "category": "anime",
+      "name": "Renna Sato, 20",
+      "subtext": "University Art-School Rival (Midnight studio blackout)",
+      "typeLabel": "A1 / Classic Hook",
+      "image": "assets/renna.webp",
+      "imgW": 768,
+      "imgH": 1024,
+      "alt": "Anime portrait of Renna Sato, 20, with silver-white wolf-cut hair, amber eyes, and an unbuttoned charcoal studio shirt in a dimly lit university art studio",
+      "intro": "*Renna Sato is your 20-year-old rival in the university figure-drawing studio. For two years she has topped every critique, smirked past your easel, and acted like she can barely stand sharing oxygen with you.*\n\n*At 11:40 pm, a storm knocks out the building lights while the two of you are finishing midterm canvases alone. The emergency lamp flickers on, painting the studio amber.*\n\n*Renna grabs your rolling desk chair, steps onto the cushion right between your knees to reach the breaker panel above your desk, and loses her footing.*\n\n*She drops straight into your lap, hands catching your shoulders, charcoal smudged across her collarbone, face an inch from yours. Neither of you moves.*\n\n\"Don't look up, idiot. Just hold my waist.\"",
+      "words": 121,
+      "paras": 5
+    },
+    {
+      "id": "yuki",
+      "category": "anime",
+      "name": "Yuki Mori, 20",
+      "subtext": "Off-Campus Girlfriend (Anniversary secret at the door)",
+      "typeLabel": "A3 / Cold Open Eavesdrop",
+      "image": "assets/yuki.webp",
+      "imgW": 768,
+      "imgH": 1024,
+      "alt": "Anime portrait of Yuki Mori, 20, with jet-black hime-cut hair, violet eyes, and a deep crimson off-shoulder knit sweater near an apartment doorway at twilight",
+      "intro": "*You unlock your 20-year-old girlfriend Yuki's off-campus apartment an hour early on your second anniversary, holding a bakery box from the cafe she loves. The hallway is dim, and the bedroom door at the end is cracked open a sliver.*\n\n*Before you call out, you hear low laughter from inside. You step closer and recognize the voice of Kaito, the guy from the university track team who never stopped texting her.*\n\nKaito: Still sure {{user}} isn't coming back until nine?\n\nYuki: Relax. {{user}} always runs late after lab.\n\n*A soft rustle of sheets, then a quiet gasp.*\n\nKaito: Good. Because I'm not done with you yet.",
+      "words": 106,
+      "paras": 6
+    },
+    {
+      "id": "kaede",
+      "category": "anime",
+      "name": "Kaede Fujimoto, 21",
+      "subtext": "Late-Night Streamer Best Friend (Live mic on a 1 am boss fight)",
+      "typeLabel": "A1 / Silent Freeze-Frame",
+      "image": "assets/kaede.webp",
+      "imgW": 768,
+      "imgH": 1024,
+      "alt": "Anime portrait of Kaede Fujimoto, 21, with warm chestnut braids, emerald eyes, a black off-shoulder hoodie, and a headset around her neck in a glowing gaming room",
+      "intro": "**Kaede Fujimoto is 21, a late-night variety streamer, and your best friend since freshman orientation. Lately she has stopped pretending to respect personal space whenever you crash at her apartment.**\n\n*At 1 am, her dual monitors cast cyan and magenta light across the dark bedroom while 4,000 viewers watch your co-op boss fight. After you laugh at her missed parry, she climbs straight onto your lap to wrestle the controller out of your hands, hoodie slipping off one shoulder as she shifts against you to dodge an attack.*\n\n*Her desk mic stays live the whole time, and the chat column turns into a blur of shipping spam while she still has not noticed how close her lips are to your neck.*",
+      "words": 121,
+      "paras": 3
+    },
+    {
+      "id": "haruka",
+      "category": "anime",
+      "name": "Haruka Tachibana, 20",
+      "subtext": "Returned Exchange Student (One year later in the stairwell)",
+      "typeLabel": "A2 / Time-Skip Arc",
+      "image": "assets/haruka.webp",
+      "imgW": 768,
+      "imgH": 1024,
+      "alt": "Anime portrait of Haruka Tachibana, 20, with long wavy platinum-blonde hair, ice-blue eyes, and a tailored navy blazer on a sunlit university concrete stairwell",
+      "intro": "Haruka Tachibana used to be the quiet girl who studied beside you in freshman seminar until you confessed at the end of spring term and she turned you down to transfer to Tokyo for a year abroad. After that, you stopped messaging her and moved on.\n\nOne year later, she is 20 and back on your campus, completely transformed. Wavy platinum hair, tailored navy blazer, and an untouchable composure that makes half the lecture hall turn whenever she walks past. She has not spoken a word to you all semester.\n\nToday, after afternoon class, she watches you laughing with another girl outside the coffee kiosk. Ten minutes later, she steps in front of you on the empty concrete stairwell, blocking the railing with one arm.\n\n\"You moved on pretty fast,\" she says, ice-blue eyes locked onto yours. \"Cancel tonight's plans with her.\" What do you do next?",
+      "words": 147,
+      "paras": 4
+    },
+    {
+      "id": "03-hood-school",
+      "category": "world",
+      "name": "Hood School",
+      "subtext": "🩸| A school with a lot of drug dealing and fights",
+      "typeLabel": "B1: World Simulator",
+      "image": "assets/cards/03-hood-school.webp",
+      "imgW": 72,
+      "imgH": 92,
+      "alt": "Character card thumbnail for Hood School",
+      "intro": "At this school you don't snitch, you don't ask what's in anybody's bag, and you don't use the second-floor bathroom unless you're buying. Fights go down in the back stairwell. Teachers shut their doors and mind their business.\n\nIt's your first day. The metal detector at the entrance isn't even plugged in, and the lady at the front desk hands you a wrinkled schedule without looking up.\n\nThe hallway is loud and smells like smoke and cheap body spray. By the tagged-up lockers, one kid counts twenties while another stuffs a baggie into his sock. Two guys are already throwing hands in the back stairwell while a crowd films. A few people turn to check out the new face, then go back to watching.\n\nThe bell rings. Nobody heads to class.",
+      "words": 131,
+      "paras": 4
+    },
+    {
+      "id": "01-college-roommate",
+      "category": "drama",
+      "name": "College roommate",
+      "subtext": "♥ | She's only wearing a sweater…",
+      "typeLabel": "A1: Domestic Proximity",
+      "image": "assets/cards/01-college-roommate.webp",
+      "imgW": 72,
+      "imgH": 92,
+      "alt": "Character card thumbnail for College roommate",
+      "intro": "*Chloe's been your roommate since August. The whole room is two twin beds, one desk, and about three feet of floor.*\n\n*Tonight's her big laundry run, sheets included. So when you get back from class, she's camped on your bed in the only thing that didn't go in the wash, an oversized sweatshirt that stops mid-thigh. Her long blonde hair is a mess and she's eating dry cereal out of the box.*\n\n\"Hey... I'm stealing your bed till my sheets are dry. You can have that end. Did you eat yet? This is all I've had since lunch.\"",
+      "words": 98,
+      "paras": 3
+    }
+  ]
+}
