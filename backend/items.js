@@ -85,7 +85,7 @@ export const ITEMS = [
   },
   {
     id: 'page-styles', title: 'Page styles and backgrounds',
-    says: 'Describe a look and get three new backgrounds for the page.',
+    says: 'Describe a look and get three full styles for the page: background, menu, cards, buttons and font.',
     link: inApp('New page, Visual Style'),
   },
   {

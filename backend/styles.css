@@ -159,10 +159,18 @@ td:last-child { padding-right: 0; color: var(--text); }
 .device li + li { border-top: 1px solid var(--line); }
 
 .typed { border: 1px solid var(--line); background: var(--surface); padding: 12px 16px; }
-.looks { display: grid; gap: 8px; }
-.looks figure { position: relative; }
-.looks .shot { aspect-ratio: 21 / 9; }
-.looks figcaption { position: absolute; left: 0; bottom: 0; background: var(--bg); padding: 4px 12px; font-size: 1rem; }
+.looks-stage { display: grid; gap: 8px; }
+.looks-stage .shot { aspect-ratio: 1344 / 842; border: 1px solid var(--line); background: var(--surface); }
+.looks-stage figcaption { display: grid; gap: 4px; }
+.looks-stage b { font: 500 1.0625rem/1.4 var(--name); }
+.looks-stage span { color: var(--muted); font-size: 1rem; line-height: 1.45; }
+.looks-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.looks-pick button { display: grid; gap: 8px; text-align: left; font-size: 1rem; color: var(--muted); align-content: start; min-height: var(--target); }
+.looks-pick .shot { aspect-ratio: 1344 / 842; border: 1px solid var(--line); }
+.looks-pick button:hover { color: var(--text); }
+.looks-pick button:hover .shot { border-color: var(--muted); }
+.looks-pick button[aria-pressed='true'] { color: var(--text); }
+.looks-pick button[aria-pressed='true'] .shot { border-color: var(--text); outline: 2px solid var(--text); outline-offset: -2px; }
 
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .tile { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 16px; border: 2px solid var(--surface); background: var(--surface); }

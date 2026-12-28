@@ -346,10 +346,55 @@ function language(at) {
 
 /* ---------- 16. Page styles and backgrounds ---------- */
 
+const CHRISTMAS_PAGES = [
+  {
+    id: 'cabin',
+    file: 'page-cabin',
+    name: 'Cabin Night',
+    detail: 'Log cabin background, dark green velvet and gold filigree card frames, glossy red buttons, Playfair Display',
+    alt: 'Christmas page in Cabin Night style: log cabin living room background with fireplace and tree, deep green sidebar with gold glow border, glossy red buttons, velvet and gold filigree frames around Create, Ivy, Kit and Noelle cards',
+  },
+  {
+    id: 'snowy',
+    file: 'page-snowy',
+    name: 'Snowy Village',
+    detail: 'Alpine village at dusk, frosted midnight-blue snowflake card frames, flat gold buttons, Lora',
+    alt: 'Christmas page in Snowy Village style: snowy alpine village background at blue dusk, midnight-blue sidebar with icy line border, gold buttons, frosted snowflake frames around Create, Ivy, Kit and Noelle cards',
+  },
+  {
+    id: 'candy',
+    file: 'page-candy',
+    name: 'Candy Cane',
+    detail: 'Gingerbread snowland background, candy-cane striped menu edge, mint candy-cane card frames, 3D red buttons, Pacifico',
+    alt: 'Christmas page in Candy Cane style: gingerbread houses and candy-cane snow background, blush-pink sidebar with diagonal red-and-white striped edge, 3D red buttons, mint candy-cane frames around Create, Ivy, Kit and Noelle cards',
+  },
+];
+
 function pageStyles(at) {
-  const looks = [['reef1', 'Blue Reef'], ['reef2', 'Plankton'], ['reef3', 'Open Water']];
-  at.append(h('p', { class: 'typed' }, 'Coral reef at night, glowing jellyfish'),
-    h('div', { class: 'looks' }, looks.map(([file, name]) => h('figure', {}, picture('assets/scenes/' + file + '.webp', name, 900, 527), h('figcaption', {}, name)))));
+  const stage = h('figure', { class: 'looks-stage', 'aria-live': 'polite' });
+  const strip = h('div', { class: 'looks-pick', role: 'group', 'aria-label': 'Christmas page styles' });
+  const buttons = [];
+  const show = (id) => {
+    const item = CHRISTMAS_PAGES.find((one) => one.id === id) ?? CHRISTMAS_PAGES[0];
+    buttons.forEach(({ id: bid, el }) => el.setAttribute('aria-pressed', String(bid === item.id)));
+    stage.replaceChildren(
+      picture('assets/scenes/' + item.file + '.webp', item.alt, 1344, 842),
+      h('figcaption', {}, h('b', {}, item.name), h('span', {}, item.detail)),
+    );
+  };
+  for (const item of CHRISTMAS_PAGES) {
+    const button = h('button', { type: 'button', onclick: () => show(item.id) },
+      picture('assets/scenes/' + item.file + '.webp', '', 1344, 842),
+      h('span', {}, item.name));
+    buttons.push({ id: item.id, el: button });
+    strip.append(button);
+  }
+  at.append(
+    h('p', { class: 'typed' }, 'Cosy Christmas cabin at night, snow outside the window and fairy lights'),
+    stage,
+    strip,
+  );
+  show(CHRISTMAS_PAGES[0].id);
 }
 
 /* ---------- 17. Reports and account deletion ---------- */
