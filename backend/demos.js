@@ -387,10 +387,10 @@ function extractPalette(img) {
   const rawSkin = sw > 4 ? [sr / sw, sg / sw, sb / sw] : [206, 152, 130];
 
   darks.sort((a, b) => a[0] - b[0]);
-  const darkTake = Math.min(darks.length, Math.max(1, Math.floor(darks.length * 0.4)));
+  const darkTake = Math.max(1, Math.floor(darks.length * 0.4));
   let dr = 0, dg = 0, db = 0;
   for (let i = 0; i < darkTake; i++) { dr += darks[i][1][0]; dg += darks[i][1][1]; db += darks[i][1][2]; }
-  const darkRaw = darkTake ? [dr / darkTake, dg / darkTake, db / darkTake] : [30, 22, 24];
+  const darkRaw = darks.length ? [dr / darkTake, dg / darkTake, db / darkTake] : [30, 22, 24];
   const [ambH] = rgbToHsl(ambient);
   const [dh, ds, dl] = rgbToHsl(darkRaw);
   const dark = hslToRgb([ds < 0.08 ? ambH : dh, clamp(ds * 1.1, 0.14, 0.38), clamp(dl, 0.09, 0.16)]);

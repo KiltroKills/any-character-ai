@@ -4,6 +4,7 @@ import { h, icon } from './dom.js';
 const inApp = (where) => ({ label: 'In the app: ' + where, href: 'https://kiltrokills.github.io/any-character-ai/' });
 
 export const EDITS = [
+  { id: 'sign-in', title: 'Sign-in page', says: 'Continue as guest sits below Google, Apple and email, with the questions and answers on the same scroll.', link: inApp('the sign-in page') },
   { id: 'shop', title: 'Shop', says: 'Gem packs and subscriptions on one page. A pack lights up under the cursor and opens the checkout.', link: inApp('Shop') },
   { id: 'checkout', title: 'Checkout', says: 'Pay with Google Pay, Link or a card without leaving the shop.', link: inApp('Shop, any pack') },
   { id: 'roll', title: 'Roll countdown', says: 'Roll a character once a day. The card then counts down to the next one.', link: inApp('Home, the Roll card') },
@@ -51,6 +52,11 @@ function clip(name, says, width, height) {
 const device = (label, ...made) => h('figure', { class: 'screen' }, h('figcaption', {}, label), clip(...made));
 
 export const CLIPS = {
+  'sign-in': (at) => at.append(
+    device('Desktop, scroll', 'sign-in-desktop', 'the sign-in page scrolls down to the questions, opens one, scrolls back up, and clicks Continue as guest', 1728, 1080),
+    h('div', { class: 'two' },
+      device('iPad, swipe', 'sign-in-ipad', 'a swipe reveals the questions, opens one, returns to the top, and taps Continue as guest', 820, 1180),
+      device('Phone, swipe', 'sign-in-phone', 'a swipe reveals the questions, opens one, returns to the top, and taps Continue as guest', 780, 1688))),
   shop: (at) => at.append(
     device('Desktop, hover', 'shop-desktop', 'the cursor goes over the packs and plans, and a click on the 100 dollar pack opens the checkout', 1728, 1080),
     h('div', { class: 'two' },
