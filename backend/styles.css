@@ -11,7 +11,6 @@
   --ring: #a7acb8;
   --play: #607df7;
   --line: color-mix(in srgb, var(--text) 14%, transparent);
-  --fill: color-mix(in srgb, var(--text) 13%, transparent);
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
   --name: 'Albert Sans', var(--font);
   --brand: 'Onest', var(--font);
@@ -92,8 +91,7 @@ mark { background: none; color: inherit; text-decoration: underline; text-decora
 .when { color: var(--muted); font-size: 1rem; }
 .acts { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 1rem; font-variant-numeric: tabular-nums; }
 .act { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: var(--target); min-height: var(--target); }
-.act:hover:not(:disabled), .act[aria-pressed='true'] { color: var(--text); }
-.act[aria-pressed='true'] .i { fill: currentColor; }
+.act:hover:not(:disabled) { color: var(--text); }
 .act.wide { padding: 0 8px; }
 
 .beats { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px 16px; }
@@ -137,7 +135,7 @@ code { font: 0.9375rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overf
 .devices { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; align-items: start; }
 .device { border: 1px solid var(--line); min-width: 0; min-height: 252px; }
 .device > b { display: block; padding: 12px 16px; border-bottom: 1px solid var(--line); font: 500 1.0625rem/1.4 var(--name); }
-.device li, .inbox li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+.device li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
 .row { display: grid; flex: 1; min-width: 0; }
 .row b { font: 500 1.0625rem/1.4 var(--name); }
 .row span { color: var(--muted); font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -152,14 +150,7 @@ td { text-align: right; color: var(--muted); }
 td:last-child { padding-right: 0; color: var(--text); }
 .cases { display: grid; gap: 32px; }
 
-.say { display: inline-flex; align-items: center; justify-content: center; min-width: var(--target); min-height: var(--target); color: var(--play); }
-.call { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; align-items: start; }
-.lock { background: var(--surface); padding: 24px; display: grid; gap: 8px; justify-items: center; }
-.lock > time { font: 500 3rem/1.2 var(--brand); letter-spacing: -0.03em; color: var(--text); padding-bottom: 8px; }
-.note { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 440px; background: var(--bg); padding: 12px 16px; }
-.inbox { border: 1px solid var(--line); }
-.inbox li + li, .device li + li { border-top: 1px solid var(--line); }
-.unread { min-width: 24px; height: 24px; padding: 0 8px; border-radius: 9999px; background: var(--text); color: var(--bg); font-size: 0.9375rem; display: grid; place-items: center; }
+.device li + li { border-top: 1px solid var(--line); }
 
 .typed { border: 1px solid var(--line); background: var(--surface); padding: 12px 16px; }
 .looks { display: grid; gap: 8px; }
@@ -202,8 +193,8 @@ td:last-child { padding-right: 0; color: var(--text); }
   .says { font-size: 1.125rem; }
 }
 @media (max-width: 600px) {
-  .form, .pay, .call, .devices, .tiles { grid-template-columns: minmax(0, 1fr); }
-  .form > .shot, .call > .shot, .pay > .shot { max-width: 260px; }
+  .form, .pay, .devices, .tiles { grid-template-columns: minmax(0, 1fr); }
+  .form > .shot, .pay > .shot { max-width: 260px; }
   .device { min-height: 0; }
   .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .beats { grid-template-columns: minmax(0, 1fr); gap: 0; }

@@ -74,26 +74,6 @@ export const ITEMS = [
     link: inApp('any chat, the photo button'),
   },
   {
-    id: 'voices', title: 'Voices', isMissing: true,
-    says: "Any reply can be played out loud in the character's own voice.",
-    link: inApp('any chat, the play button beside a name'),
-  },
-  {
-    id: 'calls', title: 'Calls', isMissing: true,
-    says: 'Call a character. They hear you, answer out loud and see your camera.',
-    link: inApp('any chat, the phone button'),
-  },
-  {
-    id: 'away', title: "Messages while you're away", isMissing: true,
-    says: 'A character writes to you first, and your phone tells you.',
-    link: inApp('Settings, Notifications'),
-  },
-  {
-    id: 'thumbs', title: 'Thumbs up and down', isMissing: true,
-    says: 'A thumb up or down changes how the next replies are written.',
-    link: inApp('any chat, under a reply'),
-  },
-  {
     id: 'language', title: 'Language',
     says: 'Replies and the app switch to the language you pick.',
     link: inApp('Settings, Language'),

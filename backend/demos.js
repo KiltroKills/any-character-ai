@@ -3,7 +3,6 @@ import { STYLES } from './captured.js';
 import { offer, personWith, THEMES } from './match.js';
 import { BEATS, WAYS } from './replies.js';
 
-const FILM = 'film/film/';
 const face = (id, size = 40) => h('img', { class: 'face', src: 'assets/people/' + id + '.webp', alt: '', width: size, height: size, loading: 'lazy' });
 const picture = (src, alt, width, height, attrs = {}) => h('img', { class: 'shot', src, alt, width, height, loading: 'lazy', ...attrs });
 
@@ -245,101 +244,17 @@ function gems(at) {
 
 /* ---------- 14. Videos ---------- */
 
-const clip = (file, poster, label) => h('video', { class: 'shot', src: FILM + file, poster, controls: true, playsinline: true, preload: 'none', width: 360, height: 640, 'aria-label': label });
-
 function videos(at) {
   at.append(chat(
     you('Send me a video, I want to see the snow'),
-    says('noelle', 'Noelle', clip('noelle_video.mp4', 'assets/people/noelle.webp', 'Noelle outside in the snow')),
+    says('noelle', 'Noelle', h('video', {
+      class: 'shot', src: 'film/film/noelle_video.mp4', poster: 'assets/people/noelle.webp', controls: true, playsinline: true, preload: 'none', width: 360, height: 640, 'aria-label': 'Noelle outside in the snow',
+    })),
     says('noelle', 'Noelle', '*She is already pulling her mittens on.* "Come outside. Quick."'),
   ));
 }
 
-/* ---------- 15. Voices ---------- */
-
-const LINES = [
-  ['vesper', 'Vesper', 'Fine. Someone once called a witch at midnight. She picked up. The end.', 'vesper2.mp3'],
-  ['elena', 'Elena', 'In the snow? This is where she behaves best. Seat belt.', 'elena1.mp3'],
-  ['yuki', 'Yuki', 'You called! Hold on. Okay, I am under the big tree by the canal.', 'yuki1.mp3'],
-];
-
-function voices(at) {
-  let playing;
-  const stop = () => {
-    if (!playing) return;
-    playing.audio.pause();
-    playing.button.replaceChildren(icon('play'));
-    playing.button.setAttribute('aria-label', playing.label);
-    playing = undefined;
-  };
-  at.append(chat(LINES.map(([id, name, line, file]) => {
-    const label = 'Play ' + name;
-    const button = h('button', {
-      type: 'button', class: 'say', 'aria-label': label,
-      onclick: () => {
-        const isSame = playing?.button === button;
-        stop();
-        if (isSame) return;
-        const audio = new Audio(FILM + file);
-        playing = { audio, button, label };
-        audio.onended = stop;
-        audio.onerror = stop;
-        button.replaceChildren(icon('stop'));
-        button.setAttribute('aria-label', 'Stop ' + name);
-        audio.play().catch(stop);
-      },
-    }, icon('play'));
-    return h('div', { class: 'msg' }, face(id), h('div', { class: 'col' }, h('span', { class: 'who' }, name, button), h('div', { class: 'bubble' }, h('p', {}, line))));
-  })));
-}
-
-/* ---------- 16. Calls ---------- */
-
-function calls(at) {
-  at.append(h('div', { class: 'call' }, clip('vesper_call.mp4', 'assets/people/vesper.webp', 'Vesper on a video call'),
-    chat(
-      you('How do I look?'),
-      says('vesper', 'Vesper', '"Red jumper. Toothpaste on the sleeve. You got dressed in the dark, and I respect it."'),
-      you('Can you see what is behind me?'),
-      says('vesper', 'Vesper', '"Three mugs and a plant that has given up. Water it before you hang up."'))));
-}
-
-/* ---------- 17. Messages while you're away ---------- */
-
-function away(at) {
-  at.append(h('div', { class: 'lock' }, h('time', {}, '21:14'),
-    h('div', { class: 'note' }, face('vesper', 44), h('span', { class: 'row' }, h('b', {}, 'Vesper'), h('span', {}, 'You left your scarf. It is judging me.')), h('time', {}, 'now')),
-    h('div', { class: 'note' }, face('kit', 44), h('span', { class: 'row' }, h('b', {}, 'Kit'), h('span', {}, 'Second verse is done. It is about gloves.')), h('time', {}, '20 min'))),
-  h('ul', { class: 'inbox', 'aria-label': 'Chats' }, [['vesper', 'Vesper', 'You left your scarf. It is judging me.', 2], ['kit', 'Kit', 'Second verse is done. It is about gloves.', 1], ['noelle', 'Noelle', 'Push. On three.', 0]].map(([id, name, last, unread]) =>
-    h('li', {}, face(id, 36), h('span', { class: 'row' }, h('b', {}, name), h('span', {}, last)), unread > 0 && h('span', { class: 'unread', 'aria-label': unread + ' unread' }, String(unread))))));
-}
-
-/* ---------- 18. Thumbs ---------- */
-
-const AFTER = {
-  none: '*He leans on the ledge and looks out over the roofs for a while.* "Loud night. Good loud, though. You hear that bass from the other side of the river? That is my cousin. He is terrible."',
-  up: '"Loud night." *He grins.* "That bass over there? My cousin. Terrible."',
-  down: '*He takes the headphones off and turns all the way round to you.* "Forget the roofs. You came up four flights without a coat. Tell me what happened."',
-};
-
-function thumbs(at) {
-  let rated = 'none';
-  const next = h('div', { class: 'chat', 'aria-live': 'polite' });
-  const buttons = [['up', 'Good reply'], ['down', 'Bad reply']].map(([id, label]) => h('button', {
-    type: 'button', class: 'act', 'aria-label': label, title: label, 'aria-pressed': 'false',
-    onclick: () => { rated = rated === id ? 'none' : id; draw(); },
-  }, icon(id)));
-  function draw() {
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(rated === ['up', 'down'][i])));
-    next.replaceChildren(
-      h('p', { class: 'when' }, { none: 'The next reply, unrated', up: 'The next reply after a thumb up: more of the same, as short', down: 'The next reply after a thumb down: something else' }[rated]),
-      says('jax', 'Jax', AFTER[rated]));
-  }
-  at.append(chat(says('jax', 'Jax', '"Sun is gone." *He tips his sunglasses down.* "Glasses stay."', h('div', { class: 'acts' }, buttons)), next));
-  draw();
-}
-
-/* ---------- 19. Language ---------- */
+/* ---------- 15. Language ---------- */
 
 const TONGUES = [
   ['English', 'en', '*She pulls the chair out with her foot.* "You are late. Sit, and tell me everything."', 'Message Elena'],
@@ -361,7 +276,7 @@ function language(at) {
   draw('es');
 }
 
-/* ---------- 20. Page styles and backgrounds ---------- */
+/* ---------- 16. Page styles and backgrounds ---------- */
 
 function pageStyles(at) {
   const looks = [['reef1', 'Blue Reef'], ['reef2', 'Plankton'], ['reef3', 'Open Water']];
@@ -369,7 +284,7 @@ function pageStyles(at) {
     h('div', { class: 'looks' }, looks.map(([file, name]) => h('figure', {}, picture('assets/scenes/' + file + '.webp', name, 900, 527), h('figcaption', {}, name)))));
 }
 
-/* ---------- 21. Reports and account deletion ---------- */
+/* ---------- 17. Reports and account deletion ---------- */
 
 function reports(at) {
   at.append(h('div', { class: 'cases' },
@@ -382,7 +297,7 @@ function reports(at) {
       .map(([what, state]) => h('tr', {}, h('th', { scope: 'row' }, what), h('td', {}, state)))))));
 }
 
-/* ---------- 22. Right-click edit ---------- */
+/* ---------- 18. Right-click edit ---------- */
 
 const LOOKS = ['Rainbow', 'Candy cane', 'Old newspaper', 'Northern lights'];
 
@@ -431,6 +346,6 @@ function edit(at) {
 
 export const DEMOS = {
   chat: chatReplies, introductions, characters, another, style, memories, 'playing-as': playingAs, 'time-and-place': timeAndPlace, 'their-photos': theirPhotos,
-  'your-photos': yourPhotos, 'from-photo': fromPhoto, account, gems, videos, voices, calls, away, thumbs, language, 'page-styles': pageStyles,
+  'your-photos': yourPhotos, 'from-photo': fromPhoto, account, gems, videos, language, 'page-styles': pageStyles,
   reports, edit,
 };
