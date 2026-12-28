@@ -49,11 +49,6 @@ export const ITEMS = [
     link: inApp('any chat, the photo button'),
   },
   {
-    id: 'locked-photos', title: 'Blurred photo when out of gems', isMissing: true,
-    says: 'Out of gems, a photo waits behind a paywall: asked for a nude, a preset from Roll shows the closest of 30 blurred nude silhouettes; otherwise, and for your generated characters, their own photo is blurred behind.',
-    link: inApp('any chat, the photo button'),
-  },
-  {
     id: 'your-photos', title: 'Photos you send',
     says: 'Send a photo and the character sees what is in it.',
     link: inApp('any chat, the photo button'),
